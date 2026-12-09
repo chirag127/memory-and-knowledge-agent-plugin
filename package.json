@@ -1,0 +1,23 @@
+{
+  "name": "memory-and-knowledge-agent-plugin",
+  "version": "0.2.0",
+  "description": "ak-memory-and-knowledge: one memory system for coding agents, with OKF notes, dream lessons, auto-memory, session snapshots, a fact queue, Gemini memory and one search.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "node --test --test-timeout=60000 tests/*.test.ts",
+    "audit": "node skills/audit-knowledge-notes/scripts/audit.ts . --ignore evals"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

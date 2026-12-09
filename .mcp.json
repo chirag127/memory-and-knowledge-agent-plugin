@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/src/mcp/server.ts"],
+      "env": {
+        "AK_MK_GEMINI_CLI": "${user_config.gemini_memory_cli}",
+        "AK_MK_AUTO_MEMORY_DIR": "${user_config.auto_memory_dir}",
+        "AK_MK_OKF_DIR": "${user_config.okf_dir}"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ak-memory-and-knowledge",
+  "version": "0.2.0",
+  "description": "One memory system for coding agents: OKF notes, dream lessons, auto-memory, session snapshots, a fact queue and Gemini memory, with one privacy filter, one capture spool and one search.",
+  "author": { "name": "chirag127", "url": "https://github.com/chirag127" },
+  "homepage": "https://github.com/chirag127/memory-and-knowledge-agent-plugin",
+  "repository": "https://github.com/chirag127/memory-and-knowledge-agent-plugin",
+  "license": "MIT",
+  "keywords": ["memory", "knowledge", "okf", "notes", "search", "session", "lessons", "evals", "gemini"],
+  "engines": { "claude-code": ">=2.1.331" },
+  "userConfig": {
+    "gemini_memory_cli": {
+      "type": "string",
+      "title": "Gemini memory CLI",
+      "description": "Path to a Gemini memory-cli script that node runs. Empty turns the Gemini store off.",
+      "default": ""
+    },
+    "auto_memory_dir": {
+      "type": "string",
+      "title": "Auto-memory folder",
+      "description": "Claude Code auto-memory folder. Empty uses ~/.claude/projects/<project>/memory.",
+      "default": ""
+    },
+    "okf_dir": {
+      "type": "string",
+      "title": "OKF bundle folder",
+      "description": "The project's OKF bundle. Empty uses okf/ in the project. Dream lessons live in its dream/ folder.",
+      "default": ""
+    }
+  }
+}
