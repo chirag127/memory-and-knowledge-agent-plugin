@@ -1,8 +1,9 @@
 ---
-type: Decision
+type: Policy
+title: ak-memory-and-knowledge decisions
 description: Design decisions for ak-memory-and-knowledge, with dates and reasons.
 tags: [decision, memory, okf, audit]
-generated: { by: agent, at: 2026-12-09 }
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # ak-memory-and-knowledge decisions
