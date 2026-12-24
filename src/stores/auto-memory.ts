@@ -44,7 +44,7 @@ export function writeMemory(dir: string, m: MemoryInput): MemoryWrite {
     if (normText(fs.readFileSync(file, 'utf8')).includes(key)) return { file, added: false };
   }
   const title = clip(oneLine(sanitize(m.title ?? s.text)), 80);
-  const base = `${m.type}_${slug(m.title ?? s.text, 5).replace(/-/g, '_')}`;
+  const base = `${m.type}_${slug(sanitize(m.title ?? s.text), 5).replace(/-/g, '_')}`;
   let name = `${base}.md`;
   for (let i = 2; fs.existsSync(path.join(dir, name)); i++) name = `${base}_${i}.md`;
   const file = path.join(dir, name);

@@ -193,6 +193,31 @@ test('writer: auto-memory strips private blocks and refuses secrets', t => {
   assert.equal(fs.readdirSync(cfg.autoMemoryDir).filter(f => f !== 'MEMORY.md').length, 1);
 });
 
+test('writer: auto-memory filenames do not expose private title text', t => {
+  const cfg = config(tempDir(t));
+  const w = writeMemory(cfg.autoMemoryDir, {
+    type: 'user',
+    text: 'Prefers tabs.',
+    title: '<private>hidden marker</private> Tabs',
+  });
+  assert.equal(path.basename(w.file), 'user_tabs.md');
+  assert.doesNotMatch(fs.readFileSync(path.join(cfg.autoMemoryDir, 'MEMORY.md'), 'utf8'), /hidden|marker|private/);
+});
+
+test('writer: dream filenames and headings do not expose private topic or note text', t => {
+  const cfg = config(tempDir(t));
+  const w = writeLesson(cfg.okfDir, cfg.dreamDir, {
+    text: 'Use short deterministic checks.',
+    topic: '<private>hidden topic</private> Testing',
+    note: '<private>hidden note</private> Fast checks',
+    date: '2026-12-24',
+  });
+  assert.equal(path.relative(cfg.dreamDir, w.file), path.join('testing', 'fast-checks.md'));
+  for (const file of [w.file, path.join(cfg.dreamDir, 'index.md'), path.join(cfg.dreamDir, 'testing', 'index.md')]) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /hidden|private/);
+  }
+});
+
 test('writer: the fact queue refuses secrets in text and in --replaces, and writes nothing', t => {
   const dir = tempDir(t);
   const data = path.join(dir, 'data');

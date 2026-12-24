@@ -2,7 +2,7 @@
 // always written. Each lesson is one dated bullet. Every write goes through the privacy module.
 import fs from 'node:fs';
 import path from 'node:path';
-import { screenFact } from '../lib/privacy.ts';
+import { sanitize, screenFact } from '../lib/privacy.ts';
 import { validSid } from '../lib/store.ts';
 import { clip, normText, slug } from '../lib/util.ts';
 import { ensureIndexLink, requireBundle, type WriteResult } from './okf.ts';
@@ -24,8 +24,8 @@ export function writeLesson(okfDir: string, dreamDir: string, l: LessonInput): W
   requireBundle(okfDir);
   const s = screenFact(l.text, 600);
   if (!s.ok) throw new Error(`Not written: ${s.reason}.`);
-  const topic = slug(l.topic ?? 'general', 4);
-  const note = slug(l.note ?? s.text, 6);
+  const topic = slug(sanitize(l.topic ?? 'general'), 4);
+  const note = slug(sanitize(l.note ?? s.text), 6);
   const dir = path.join(dreamDir, topic);
   const file = path.join(dir, `${note}.md`);
   const sid = validSid(l.session);

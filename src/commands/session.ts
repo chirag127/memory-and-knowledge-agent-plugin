@@ -16,7 +16,7 @@ import {
   validSid,
   writeMeta,
 } from '../lib/store.ts';
-import { errText, fail, flag, type Out, ok, parseArgs, readStdin } from '../lib/util.ts';
+import { errText, fail, flag, type Out, ok, parseArgs, readStdin, writeAtomic } from '../lib/util.ts';
 import { pruneSpool } from '../spool.ts';
 
 export const USAGE = `Usage: node cli.ts session <command> --data <dir> [options]
@@ -60,7 +60,7 @@ async function save(
   const dir = sessionDir(data, sid);
   fs.mkdirSync(dir, { recursive: true });
   const target = path.join(dir, 'handoff.md');
-  fs.writeFileSync(target, `${text}\n`);
+  writeAtomic(target, `${text}\n`);
   const prev = readMeta(dir);
   writeMeta(dir, { session_id: sid, cwd: cwd || prev?.cwd || '', updated: new Date().toISOString() });
   return ok(`Saved handoff note: ${target}\n`);
