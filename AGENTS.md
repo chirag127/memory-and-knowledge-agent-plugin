@@ -1,8 +1,7 @@
 # Agent instructions (memory-and-knowledge-agent-plugin)
 
 This repo is the `ak-memory-and-knowledge` Claude Code plugin.
-Read [repository knowledge](./okf/index.md), [marketplace rules](../../AGENTS.md),
-and [workspace rules](C:/ws/AGENTS.md).
+Read [repository knowledge](./okf/index.md).
 
 ## Layout
 
